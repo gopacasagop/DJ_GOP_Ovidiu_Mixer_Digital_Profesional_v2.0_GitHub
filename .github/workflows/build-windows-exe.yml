@@ -1,0 +1,31 @@
+name: Build Native Windows EXE (C# .NET 8)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Setup .NET 8
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '8.0.x'
+
+    - name: Restore dependencies
+      run: dotnet restore DJGopMixer.csproj
+
+    - name: Publish single-file EXE (win-x64)
+      run: dotnet publish DJGopMixer.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
+
+    - name: Upload EXE artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: DJ_GOP_Ovidiu_Mixer_Digital_Profesional_v2.0_EXE
+        path: publish/DJ_GOP_Ovidiu_Mixer_Digital_Profesional.exe
