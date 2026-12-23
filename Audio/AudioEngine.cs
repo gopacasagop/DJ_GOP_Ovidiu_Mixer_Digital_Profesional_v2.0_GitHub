@@ -184,9 +184,9 @@ namespace DJGopMixer.Audio
             _pollThread = new Thread(PollLoop)
             {
                 IsBackground = true,
-                Name = "AudioMeterPollThread",
-                Priority = ThreadPriority.AboveNormal
+                Name = "AudioMeterPollThread"
             };
+            _pollThread.SetApartmentState(ApartmentState.MTA);
             _pollThread.Start();
         }
 

@@ -71,7 +71,7 @@ namespace DJGopMixer.Forms
 
             var lblCredit = new Label
             {
-                Text = "Creat și dezvoltat de GOP Ovidiu • Decembrie 2026 • Nativ Windows v2.0 (60 FPS)",
+                Text = "Creat și dezvoltat de GOP Ovidiu • Decembrie 2026 • Nativ Windows v2.1 (60 FPS)",
                 AutoSize = true,
                 Location = new Point(14, 24),
                 Font = new Font("Segoe UI", 7.2f),
@@ -212,8 +212,8 @@ namespace DJGopMixer.Forms
                 Orientation = Orientation.Horizontal,
                 SplitterWidth = 4,
                 BackColor = Color.FromArgb(30, 41, 59),
-                Panel1MinSize = 180,
-                Panel2MinSize = 210
+                Panel1MinSize = 25,
+                Panel2MinSize = 25
             };
 
             var lblInHdr = new Label
@@ -283,7 +283,20 @@ namespace DJGopMixer.Forms
 
             Load += (s, e) =>
             {
-                _split.SplitterDistance = (int)(_split.Height * 0.45f);
+                try
+                {
+                    int h = _split.Height;
+                    if (h > 420)
+                    {
+                        _split.Panel1MinSize = 160;
+                        _split.Panel2MinSize = 190;
+                    }
+                    int desired = (int)(h * 0.45f);
+                    int minD = _split.Panel1MinSize;
+                    int maxD = Math.Max(minD, h - _split.Panel2MinSize - _split.SplitterWidth);
+                    _split.SplitterDistance = Math.Clamp(desired, minD, maxD);
+                }
+                catch { }
                 ReloadMixer();
                 _uiTimer.Start();
             };
@@ -328,7 +341,10 @@ namespace DJGopMixer.Forms
             if (m.Msg == WM_NCHITTEST && WindowState == FormWindowState.Normal)
             {
                 base.WndProc(ref m);
-                Point pos = PointToClient(new Point(m.LParam.ToInt32()));
+                long lp = m.LParam.ToInt64();
+                int sx = unchecked((short)(lp & 0xFFFF));
+                int sy = unchecked((short)((lp >> 16) & 0xFFFF));
+                Point pos = PointToClient(new Point(sx, sy));
                 const int grip = 8;
                 bool left = pos.X <= grip;
                 bool right = pos.X >= ClientSize.Width - grip;
