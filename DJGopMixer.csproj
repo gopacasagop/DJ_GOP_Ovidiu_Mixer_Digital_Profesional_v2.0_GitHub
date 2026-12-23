@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>DJ_GOP_Ovidiu_Mixer_Digital_Profesional</AssemblyName>
+    <RootNamespace>DJGopMixer</RootNamespace>
+    <Version>2.0.0</Version>
+    <Authors>GOP Ovidiu</Authors>
+    <Company>GOP Ovidiu</Company>
+    <Product>DJ GOP Ovidiu Mixer Digital Profesional</Product>
+    <Copyright>Copyright © 2026 GOP Ovidiu</Copyright>
+    <Description>Mixer digital audio profesional nativ Windows v2.0 - creat si dezvoltat de GOP Ovidiu in Decembrie 2026.</Description>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="2.2.1" />
+  </ItemGroup>
+
+</Project>
